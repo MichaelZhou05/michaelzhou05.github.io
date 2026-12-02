@@ -59,6 +59,12 @@ function unlock(id) {
   localStorage.setItem(STORE_KEY, JSON.stringify([...found]));
   renderSecrets();
   toast(SECRETS.find((secret) => secret.id === id));
+  // First find per browser. analytics.js makes this a no-op under ?notrack.
+  window.mzTrack?.('secret-found', {
+    secret: id,
+    found: SECRETS.filter((secret) => found.has(secret.id)).length,
+    total: SECRETS.length,
+  });
 }
 
 function toast(secret) {
